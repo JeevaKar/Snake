@@ -39,7 +39,7 @@ def on_release(key):
 def optimized_gen(snake: list[tuple[int, int]], apple, old_tail):
     ys = [old_tail[1], snake[0][1], apple[1]]
     ys.sort(reverse = True)
-    pos = SIZE_Y + 1
+    pos = SIZE_Y + 2
 
     for y in ys:
         line = ""
@@ -53,7 +53,7 @@ def optimized_gen(snake: list[tuple[int, int]], apple, old_tail):
         print("\033[F" * (pos - y) + "\u25A1" + line + "\u25A1")
         pos = y + 1
 
-    print("\033[E" * (SIZE_Y - pos), end="", flush=True)
+    print("\033[E" * ((SIZE_Y - pos) + 1), end="", flush=True)
 
     # for y_coord in ys:
     #     for _ in range(y_coord - pos):
@@ -65,6 +65,9 @@ def optimized_gen(snake: list[tuple[int, int]], apple, old_tail):
     #     print("\033[F\033[F\033[K")
 
 def gen(snake, apple):
+    for i in range(SIZE_X + 2):
+        print("\u25A1 ", end="")
+    print()
     for j in range(SIZE_Y):
         print("\u25A1", end="")
         for i in range(SIZE_X):
@@ -75,6 +78,9 @@ def gen(snake, apple):
             else:
                 print("  ", end="")
         print("\u25A1")
+    for i in range(SIZE_X + 2):
+        print("\u25A1 ", end="")
+    print()
 
 def clear():
     os.system("clear")
