@@ -10,17 +10,23 @@ snake: list[tuple[int, int]] = [(10, 10)]
 
 
 v = (1, 0)
+update = False
 running = True
 
 def on_press(key):
     global v
-    if key == keyboard.Key.up and v[0]:
+    global update
+    if key == keyboard.Key.up and v[0] and update:
+        update = False
         v = (0, -1)
-    elif key == keyboard.Key.down and v[0]:
+    elif key == keyboard.Key.down and v[0] and update:
+        update = False
         v = (0, 1)
-    elif key == keyboard.Key.left and v[1]:
+    elif key == keyboard.Key.left and v[1] and update:
+        update = False
         v = (-1, 0)
-    elif key == keyboard.Key.right and v[1]:
+    elif key == keyboard.Key.right and v[1] and update:
+        update = False
         v = (1, 0)
 
 
@@ -84,6 +90,7 @@ def game_loop():
     global snake
     global SIZE_X
     global SIZE_Y
+    global update
     apple = gen_apple()
     gen(snake, apple)
     clear()
@@ -97,6 +104,7 @@ def game_loop():
             snake.pop()
         else:
             apple = gen_apple()
+        update = True
 
         if count % 60:
             optimized_gen(snake, apple, old_tail)
@@ -109,12 +117,10 @@ def game_loop():
 
         if snake[0] in snake[1:]:
             break
-
-        # if snake[0][0] > SIZE_X or snake[0][0] < 0:
-        #     break
-
-        # if snake [0][1] > SIZE_Y or snake [0][1] < 0:
-        #     break
+        if snake[0][0] > SIZE_X or snake[0][0] < 0:
+            break
+        if snake [0][1] > SIZE_Y or snake [0][1] < 0:
+            break
 
         count += 1
 
